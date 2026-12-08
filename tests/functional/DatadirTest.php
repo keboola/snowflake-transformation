@@ -131,7 +131,7 @@ class DatadirTest extends AbstractDatadirTestCase
         ];
 
         // phpcs:disable Generic.Files.LineLength
-        $expectedMessage = "Query \"test invalid query\" in \"first code\" failed with error: \"Error \"odbc_prepare(): SQL error: SQL compilation error: syntax error line 1 at position 0 unexpected 'test'., SQL state 37000 in SQLPrepare\" while executing query \"test invalid query\"\"\n";
+        $expectedMessage = "Query \"test invalid query\" in \"first code\" failed with error: \"Error \"odbc_exec(): SQL error: SQL compilation error: syntax error line 1 at position 0 unexpected 'test'., SQL state 37000 in SQLExecDirect\" while executing query \"test invalid query\"\"\n";
         // phpcs:enable
 
         $this->runAppWithConfig($config, 1, null, $expectedMessage);

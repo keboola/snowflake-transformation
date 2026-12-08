@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a62feea4cef4fe0a0ee5f80e7dc93782",
+    "content-hash": "5f195d38f1a3eccf869df0f07fae4b15",
     "packages": [
         {
             "name": "brick/math",
@@ -1364,16 +1364,16 @@
         },
         {
             "name": "keboola/db-adapter-snowflake",
-            "version": "1.5.1",
+            "version": "dev-jirisemmler/DMD-3406-snowflake-odbc-4.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/keboola/db-adapter-snowflake.git",
-                "reference": "f6a006bf507ed0493615530d4cf4f9bfb4b80e40"
+                "reference": "dd5db297b007d08e4736da50fcdf1979570e9ee1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/f6a006bf507ed0493615530d4cf4f9bfb4b80e40",
-                "reference": "f6a006bf507ed0493615530d4cf4f9bfb4b80e40",
+                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/dd5db297b007d08e4736da50fcdf1979570e9ee1",
+                "reference": "dd5db297b007d08e4736da50fcdf1979570e9ee1",
                 "shasum": ""
             },
             "require": {
@@ -1401,9 +1401,10 @@
                 "MIT"
             ],
             "support": {
-                "source": "https://github.com/keboola/db-adapter-snowflake/tree/1.5.1"
+                "source": "https://github.com/keboola/db-adapter-snowflake/tree/jirisemmler/DMD-3406-snowflake-odbc-4.4.0"
             },
-            "time": "2025-04-28T10:43:58+00:00"
+            "time": "2026-12-08T14:33:03+00:00",
+            "published-time": "2026-12-08T14:33:10+00:00"
         },
         {
             "name": "keboola/php-component",
@@ -5868,10 +5869,18 @@
             "time": "2024-03-03T12:36:25+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "keboola/db-adapter-snowflake",
+            "version": "dev-jirisemmler/DMD-3406-snowflake-odbc-4.4.0",
+            "alias": "1.7.0",
+            "alias_normalized": "1.7.0.0"
+        }
+    ],
     "minimum-stability": "stable",
     "stability-flags": {
-        "jdorn/sql-formatter": 20
+        "jdorn/sql-formatter": 20,
+        "keboola/db-adapter-snowflake": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
@@ -5881,5 +5890,5 @@
         "ext-mbstring": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
