@@ -33,6 +33,22 @@ env:
   KBC_TEST_PROJECT_CONFIGS: "" # space separated list
 
 jobs:
+  # TEMPORARY (DMD-3406): verify KBC_STORAGE_TOKEN on the GCP EU stack. Read-only; prints no token.
+  probe-kbc-token:
+    if: github.ref == 'refs/heads/jirisemmler/DMD-3406-snowflake-odbc-4.4.0'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify token
+        run: |
+          h=connection.europe-west3.gcp.keboola.com
+          code=$(curl -s -o /tmp/v.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/tokens/verify")
+          echo "$h tokens/verify: HTTP $code"
+          jq -c '{projectId: .owner.id, projectName: .owner.name, backend: .owner.defaultBackend, canManageBuckets, isMasterToken, componentAccess: (.componentAccess // "all"), bucketPermissions}' /tmp/v.json
+          code=$(curl -s -o /tmp/c.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/components/keboola.snowflake-transformation/configs")
+          echo "list snowflake-transformation configs: HTTP $code"
+          jq -c '[.[]? | {id, name}]' /tmp/c.json | cut -c1-2000
+          code=$(curl -s -o /tmp/b.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/buckets/out.c-ci-snowflake-transformation")
+          echo "bucket out.c-ci-snowflake-transformation: HTTP $code"
   build:
     runs-on: ubuntu-latest
     outputs:
