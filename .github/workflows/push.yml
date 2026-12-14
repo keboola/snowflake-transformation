@@ -29,38 +29,12 @@ env:
 
   # Test KBC project
   KBC_STORAGE_TOKEN: ${{ secrets.KBC_STORAGE_TOKEN }}
-  KBC_TEST_PROJECT_URL: ""
-  KBC_TEST_PROJECT_CONFIGS: "" # space separated list
+  # Project 123 "Component Testing Grounds" on GCP EU; configs defined in tests/kbc-configs/*.json
+  KBC_TEST_PROJECT_HOST: "connection.europe-west3.gcp.keboola.com"
+  KBC_TEST_PROJECT_URL: "https://connection.europe-west3.gcp.keboola.com/admin/projects/123"
+  KBC_TEST_PROJECT_CONFIGS: "01m9tct792s00ja2vz25j4tm0x 01m9tct8nms1yc2y4fsjbnj15b 01m9tct9dawqww00vggc70pqhs 01m9tctadjks4s9m2ts166jntz 01m9tctb1pp835pfajtn6qvk6a" # space separated list
 
 jobs:
-  # ONE-OFF (DMD-3406): create the [CI] configs for tests-in-kbc from tests/kbc-configs/*.json in
-  # project 123 on GCP EU. Idempotent: a config whose name already exists is not created again.
-  # Prints only config IDs. Removed in the next commit.
-  create-kbc-test-configs:
-    if: github.ref == 'refs/heads/jirisemmler/DMD-3406-snowflake-odbc-4.4.0'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out the repo
-        uses: actions/checkout@v4
-      - name: Create configs
-        run: |
-          set -euo pipefail
-          api="https://connection.europe-west3.gcp.keboola.com/v2/storage/components/keboola.snowflake-transformation/configs"
-          for f in tests/kbc-configs/*.json; do
-            name=$(jq -r .name "$f")
-            existing=$(curl -sf -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "$api" | jq -r --arg n "$name" '[.[] | select(.name == $n) | .id] | first // empty')
-            if [ -n "$existing" ]; then
-              echo "EXISTS $existing $(basename "$f")"
-              continue
-            fi
-            id=$(curl -sf -X POST -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" \
-              --data-urlencode "name=$name" \
-              --data-urlencode "description=$(jq -r .description "$f")" \
-              --data-urlencode "configuration=$(jq -c .configuration "$f")" \
-              "$api" | jq -r .id)
-            echo "CREATED $id $(basename "$f")"
-          done
-
   build:
     runs-on: ubuntu-latest
     outputs:
@@ -134,6 +108,7 @@ jobs:
       - name: Run KBC test jobs
         uses: keboola/action-run-configs-parallel@master
         with:
+          host: ${{ env.KBC_TEST_PROJECT_HOST }}
           token: ${{ env.KBC_STORAGE_TOKEN }}
           componentId: ${{ env.KBC_DEVELOPERPORTAL_APP }}
           tag: ${{ needs.build.outputs.app_image_tag }}
