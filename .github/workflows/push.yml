@@ -33,24 +33,6 @@ env:
   KBC_TEST_PROJECT_CONFIGS: "" # space separated list
 
 jobs:
-  # TEMPORARY (DMD-3406): find which stack and project KBC_STORAGE_TOKEN belongs to and whether
-  # Keboola CLI 2.16.4 accepts it. Read-only; prints no token. Removed in the next commit.
-  probe-kbc-token:
-    if: github.ref == 'refs/heads/jirisemmler/DMD-3406-snowflake-odbc-4.4.0'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Verify token (second probe)
-        run: |
-          echo "token length: ${#KBC_STORAGE_TOKEN}"
-          echo "token shape: $(printf '%s' "$KBC_STORAGE_TOKEN" | sed 's/[A-Za-z]/a/g; s/[0-9]/9/g' | cut -c1-12)..."
-          h=connection.keboola.com
-          for path in "/v2/storage/tokens/verify|X-StorageApi-Token" "/manage/tokens/verify|X-KBC-ManageApiToken"; do
-            p=${path%%|*}; hdr=${path##*|}
-            code=$(curl -s -o /tmp/r.json -w '%{http_code}' -H "$hdr: $KBC_STORAGE_TOKEN" "https://$h$p")
-            echo "$h$p [$hdr]: HTTP $code"
-            jq -c 'if type=="object" then {error, code, exceptionId, status, message, user: (.user|if .==null then null else {id}end), owner: (.owner|if .==null then null else {id, name}end)} else . end' /tmp/r.json 2>/dev/null | cut -c1-300
-          done
-
   build:
     runs-on: ubuntu-latest
     outputs:
