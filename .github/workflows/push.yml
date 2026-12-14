@@ -33,6 +33,36 @@ env:
   KBC_TEST_PROJECT_CONFIGS: "" # space separated list
 
 jobs:
+  # TEMPORARY (DMD-3406): find which stack and project KBC_STORAGE_TOKEN belongs to and whether
+  # Keboola CLI 2.16.4 accepts it. Read-only; prints no token. Removed in the next commit.
+  probe-kbc-token:
+    if: github.ref == 'refs/heads/jirisemmler/DMD-3406-snowflake-odbc-4.4.0'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify token on Keboola stacks
+        run: |
+          for h in connection.keboola.com connection.eu-central-1.keboola.com connection.north-europe.azure.keboola.com connection.europe-west3.gcp.keboola.com connection.us-east4.gcp.keboola.com; do
+            for mode in storage-header bearer; do
+              if [ "$mode" = storage-header ]; then HDR="X-StorageApi-Token: $KBC_STORAGE_TOKEN"; else HDR="Authorization: Bearer $KBC_STORAGE_TOKEN"; fi
+              code=$(curl -s -o /tmp/verify.json -w '%{http_code}' -H "$HDR" "https://$h/v2/storage/tokens/verify")
+              echo "$h [$mode]: HTTP $code"
+              if [ "$code" = 200 ]; then
+                jq -c '{projectId: .owner.id, projectName: .owner.name, canManageBuckets, isMasterToken, componentAccess: (.componentAccess // "all")}' /tmp/verify.json
+              fi
+            done
+          done
+      - name: Check Keboola CLI 2.16.4 with the token
+        run: |
+          docker run --rm -e KBC_STORAGE_TOKEN docker sh -c '
+            echo "https://cli-dist.keboola.com/apk" >> /etc/apk/repositories
+            wget -q -P /etc/apk/keys/ https://cli-dist.keboola.com/apk/keboola.rsa.pub
+            apk update -q && apk add -q keboola-cli=2.16.4
+            kbc --version
+            kbc remote --help | sed -n "1,40p"
+            for h in connection.keboola.com connection.eu-central-1.keboola.com connection.north-europe.azure.keboola.com connection.europe-west3.gcp.keboola.com connection.us-east4.gcp.keboola.com; do
+              echo "== $h: kbc remote file list"
+              kbc remote file list --storage-api-host "$h" --storage-api-token "$KBC_STORAGE_TOKEN" --limit 1 2>&1 | head -5 | cut -c1-200
+            done' || true
   build:
     runs-on: ubuntu-latest
     outputs:
