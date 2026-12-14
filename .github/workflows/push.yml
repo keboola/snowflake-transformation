@@ -33,22 +33,34 @@ env:
   KBC_TEST_PROJECT_CONFIGS: "" # space separated list
 
 jobs:
-  # TEMPORARY (DMD-3406): verify KBC_STORAGE_TOKEN on the GCP EU stack. Read-only; prints no token.
-  probe-kbc-token:
+  # ONE-OFF (DMD-3406): create the [CI] configs for tests-in-kbc from tests/kbc-configs/*.json in
+  # project 123 on GCP EU. Idempotent: a config whose name already exists is not created again.
+  # Prints only config IDs. Removed in the next commit.
+  create-kbc-test-configs:
     if: github.ref == 'refs/heads/jirisemmler/DMD-3406-snowflake-odbc-4.4.0'
     runs-on: ubuntu-latest
     steps:
-      - name: Verify token
+      - name: Check out the repo
+        uses: actions/checkout@v4
+      - name: Create configs
         run: |
-          h=connection.europe-west3.gcp.keboola.com
-          code=$(curl -s -o /tmp/v.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/tokens/verify")
-          echo "$h tokens/verify: HTTP $code"
-          jq -c '{projectId: .owner.id, projectName: .owner.name, backend: .owner.defaultBackend, canManageBuckets, isMasterToken, componentAccess: (.componentAccess // "all"), bucketPermissions}' /tmp/v.json
-          code=$(curl -s -o /tmp/c.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/components/keboola.snowflake-transformation/configs")
-          echo "list snowflake-transformation configs: HTTP $code"
-          jq -c '[.[]? | {id, name}]' /tmp/c.json | cut -c1-2000
-          code=$(curl -s -o /tmp/b.json -w '%{http_code}' -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "https://$h/v2/storage/buckets/out.c-ci-snowflake-transformation")
-          echo "bucket out.c-ci-snowflake-transformation: HTTP $code"
+          set -euo pipefail
+          api="https://connection.europe-west3.gcp.keboola.com/v2/storage/components/keboola.snowflake-transformation/configs"
+          for f in tests/kbc-configs/*.json; do
+            name=$(jq -r .name "$f")
+            existing=$(curl -sf -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" "$api" | jq -r --arg n "$name" '[.[] | select(.name == $n) | .id] | first // empty')
+            if [ -n "$existing" ]; then
+              echo "EXISTS $existing $(basename "$f")"
+              continue
+            fi
+            id=$(curl -sf -X POST -H "X-StorageApi-Token: $KBC_STORAGE_TOKEN" \
+              --data-urlencode "name=$name" \
+              --data-urlencode "description=$(jq -r .description "$f")" \
+              --data-urlencode "configuration=$(jq -c .configuration "$f")" \
+              "$api" | jq -r .id)
+            echo "CREATED $id $(basename "$f")"
+          done
+
   build:
     runs-on: ubuntu-latest
     outputs:
