@@ -1368,12 +1368,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/keboola/db-adapter-snowflake.git",
-                "reference": "dd5db297b007d08e4736da50fcdf1979570e9ee1"
+                "reference": "8d0cfb63a09f8cf49283a9852985ffed976d5d27"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/dd5db297b007d08e4736da50fcdf1979570e9ee1",
-                "reference": "dd5db297b007d08e4736da50fcdf1979570e9ee1",
+                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/8d0cfb63a09f8cf49283a9852985ffed976d5d27",
+                "reference": "8d0cfb63a09f8cf49283a9852985ffed976d5d27",
                 "shasum": ""
             },
             "require": {
@@ -1403,8 +1403,8 @@
             "support": {
                 "source": "https://github.com/keboola/db-adapter-snowflake/tree/jirisemmler/DMD-3406-snowflake-odbc-4.4.0"
             },
-            "time": "2026-12-08T14:33:03+00:00",
-            "published-time": "2026-12-08T14:33:10+00:00"
+            "time": "2026-12-08T14:38:32+00:00",
+            "published-time": "2026-12-08T14:38:38+00:00"
         },
         {
             "name": "keboola/php-component",
