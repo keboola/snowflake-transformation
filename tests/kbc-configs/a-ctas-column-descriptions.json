@@ -1,0 +1,33 @@
+{
+  "name": "[CI] snowflake-transformation: CTAS with column descriptions",
+  "description": "CI test for github.com/keboola/snowflake-transformation (tests-in-kbc in push.yml). Do not edit or delete.",
+  "configuration": {
+    "parameters": {
+      "blocks": [
+        {
+          "name": "CI",
+          "codes": [
+            {
+              "name": "CTAS with column descriptions",
+              "script": [
+                "CREATE OR REPLACE TABLE \"ci_ctas\" COMMENT = 'CI test table' AS SELECT 1 AS \"ID\", 'first' AS \"NAME\" UNION ALL SELECT 2, 'second'",
+                "COMMENT ON COLUMN \"ci_ctas\".\"ID\" IS 'Row identifier'",
+                "COMMENT ON COLUMN \"ci_ctas\".\"NAME\" IS 'Row name'"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "storage": {
+      "output": {
+        "tables": [
+          {
+            "source": "ci_ctas",
+            "destination": "out.c-ci-snowflake-transformation.ctas"
+          }
+        ]
+      }
+    }
+  }
+}

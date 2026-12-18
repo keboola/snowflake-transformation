@@ -1,0 +1,24 @@
+{
+  "name": "[CI] snowflake-transformation: DML that changes zero rows",
+  "description": "CI test for github.com/keboola/snowflake-transformation (tests-in-kbc in push.yml). Do not edit or delete.",
+  "configuration": {
+    "parameters": {
+      "blocks": [
+        {
+          "name": "CI",
+          "codes": [
+            {
+              "name": "DML that changes zero rows",
+              "script": [
+                "CREATE OR REPLACE TABLE \"ci_dml\" AS SELECT 1 AS \"ID\"",
+                "UPDATE \"ci_dml\" SET \"ID\" = 2 WHERE \"ID\" = -1",
+                "DELETE FROM \"ci_dml\" WHERE 1 = 0",
+                "INSERT INTO \"ci_dml\" SELECT \"ID\" FROM \"ci_dml\" WHERE 1 = 0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

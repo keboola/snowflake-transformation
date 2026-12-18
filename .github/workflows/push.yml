@@ -29,8 +29,10 @@ env:
 
   # Test KBC project
   KBC_STORAGE_TOKEN: ${{ secrets.KBC_STORAGE_TOKEN }}
-  KBC_TEST_PROJECT_URL: ""
-  KBC_TEST_PROJECT_CONFIGS: "" # space separated list
+  # Project 123 "Component Testing Grounds" on GCP EU; configs defined in tests/kbc-configs/*.json
+  KBC_TEST_PROJECT_HOST: "connection.europe-west3.gcp.keboola.com"
+  KBC_TEST_PROJECT_URL: "https://connection.europe-west3.gcp.keboola.com/admin/projects/123"
+  KBC_TEST_PROJECT_CONFIGS: "01m9tct792s00ja2vz25j4tm0x 01m9tct8nms1yc2y4fsjbnj15b 01m9tct9dawqww00vggc70pqhs 01m9tctadjks4s9m2ts166jntz 01m9tctb1pp835pfajtn6qvk6a" # space separated list
 
 jobs:
   build:
@@ -106,6 +108,7 @@ jobs:
       - name: Run KBC test jobs
         uses: keboola/action-run-configs-parallel@master
         with:
+          host: ${{ env.KBC_TEST_PROJECT_HOST }}
           token: ${{ env.KBC_STORAGE_TOKEN }}
           componentId: ${{ env.KBC_DEVELOPERPORTAL_APP }}
           tag: ${{ needs.build.outputs.app_image_tag }}

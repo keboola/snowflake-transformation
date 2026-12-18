@@ -1,0 +1,31 @@
+{
+  "name": "[CI] snowflake-transformation: numbers, date/time and VARIANT",
+  "description": "CI test for github.com/keboola/snowflake-transformation (tests-in-kbc in push.yml). Do not edit or delete.",
+  "configuration": {
+    "parameters": {
+      "blocks": [
+        {
+          "name": "CI",
+          "codes": [
+            {
+              "name": "numbers, date/time and VARIANT",
+              "script": [
+                "CREATE OR REPLACE TABLE \"ci_types\" AS SELECT 42::INTEGER AS \"INT_COL\", 12345.67::NUMBER(12,2) AS \"NUM_COL\", 3.14159::FLOAT AS \"FLOAT_COL\", '2026-12-14'::DATE AS \"DATE_COL\", '12:34:56'::TIME AS \"TIME_COL\", '2026-12-14 12:34:56.789'::TIMESTAMP_NTZ AS \"TS_NTZ_COL\", '2026-12-14 12:34:56.789 +01:00'::TIMESTAMP_TZ AS \"TS_TZ_COL\", PARSE_JSON('{\"a\": 1, \"b\": [1, 2]}') AS \"VARIANT_COL\""
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "storage": {
+      "output": {
+        "tables": [
+          {
+            "source": "ci_types",
+            "destination": "out.c-ci-snowflake-transformation.types"
+          }
+        ]
+      }
+    }
+  }
+}

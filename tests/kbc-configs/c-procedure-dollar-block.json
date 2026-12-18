@@ -1,0 +1,23 @@
+{
+  "name": "[CI] snowflake-transformation: procedure and $$ block",
+  "description": "CI test for github.com/keboola/snowflake-transformation (tests-in-kbc in push.yml). Do not edit or delete.",
+  "configuration": {
+    "parameters": {
+      "blocks": [
+        {
+          "name": "CI",
+          "codes": [
+            {
+              "name": "procedure and $$ block",
+              "script": [
+                "CREATE OR REPLACE PROCEDURE \"ci_proc\"() RETURNS VARCHAR LANGUAGE SQL AS $$ BEGIN RETURN 'ok'; END; $$",
+                "CALL \"ci_proc\"()",
+                "EXECUTE IMMEDIATE $$ DECLARE x INTEGER DEFAULT 1; BEGIN CREATE OR REPLACE TABLE \"ci_block\" AS SELECT :x AS \"X\"; RETURN x; END; $$"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
