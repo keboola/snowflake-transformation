@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6e3871eb1f50617d0d71c1e2bc30c641",
+    "content-hash": "a1b07e5b5e5c3f56be8f328829cba15e",
     "packages": [
         {
             "name": "brick/math",
@@ -1364,16 +1364,16 @@
         },
         {
             "name": "keboola/db-adapter-snowflake",
-            "version": "1.7.0",
+            "version": "1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/keboola/db-adapter-snowflake.git",
-                "reference": "c30e260b7c1b8120d2d264f8753abb88a0f1ebd4"
+                "reference": "5af70565a967eba83017a2be4c86410000f90f3b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/c30e260b7c1b8120d2d264f8753abb88a0f1ebd4",
-                "reference": "c30e260b7c1b8120d2d264f8753abb88a0f1ebd4",
+                "url": "https://api.github.com/repos/keboola/db-adapter-snowflake/zipball/5af70565a967eba83017a2be4c86410000f90f3b",
+                "reference": "5af70565a967eba83017a2be4c86410000f90f3b",
                 "shasum": ""
             },
             "require": {
@@ -1401,10 +1401,10 @@
                 "MIT"
             ],
             "support": {
-                "source": "https://github.com/keboola/db-adapter-snowflake/tree/1.7.0"
+                "source": "https://github.com/keboola/db-adapter-snowflake/tree/1.7.1"
             },
-            "time": "2026-12-14T10:33:00+00:00",
-            "published-time": "2026-12-14T10:33:50+00:00"
+            "time": "2026-12-18T11:16:11+00:00",
+            "published-time": "2026-12-18T11:17:16+00:00"
         },
         {
             "name": "keboola/php-component",
